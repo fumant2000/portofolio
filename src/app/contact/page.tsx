@@ -243,12 +243,6 @@ export default function ContactPage() {
             )}
           </button>
 
-          {!emailjsReady && (
-            <p className="text-center text-xs text-neutral-500">
-              Astuce : configurez EmailJS pour l&apos;envoi direct, sinon le
-              bouton ouvre votre messagerie.
-            </p>
-          )}
         </form>
       </div>
     </section>

@@ -6,19 +6,25 @@ import { CometCard } from "@/components/ui/comet-card";
 interface Tool {
   name: string;
   category: string;
-  icon: string;
   href: string;
+  /** Icône webp dans /public ; sinon on affiche une tuile de repli */
+  icon?: string;
+  /** Dégradé Tailwind pour la tuile de repli */
+  accent?: string;
 }
 
 const tools: Tool[] = [
   { name: "Claude AI", category: "Agent IA", icon: "/claude.webp", href: "https://claude.ai" },
+  { name: "Kimi", category: "Agent IA", icon: "/kimi-color.png", href: "https://kimi.moonshot.cn" },
   { name: "Cursor", category: "IDE", icon: "/cursor.webp", href: "https://cursor.sh" },
   { name: "VS Code", category: "IDE", icon: "/vscode.webp", href: "https://code.visualstudio.com" },
   { name: "Android Studio", category: "IDE · Flutter", icon: "/android.webp", href: "https://developer.android.com/studio" },
   { name: "ChatGPT", category: "Assistant IA", icon: "/chatgpt.webp", href: "https://chat.openai.com" },
   { name: "Gemini", category: "Assistant IA", icon: "/gemini.webp", href: "https://gemini.google.com" },
   { name: "Perplexity", category: "Recherche", icon: "/perplexity.webp", href: "https://perplexity.ai" },
-  { name: "Hugging Face", category: "Plateforme IA", icon: "/huggingface.webp", href: "https://huggingface.co" },
+  { name: "Docker", category: "DevOps", icon: "/docker.png", href: "https://www.docker.com" },
+  { name: "Grafana", category: "Monitoring", icon: "/graphana.jpeg", href: "https://grafana.com" },
+  { name: "Squash TM", category: "Tests / QA", icon: "/squash.png", href: "https://www.squashtest.com" },
   { name: "Notion", category: "Productivité", icon: "/notion.webp", href: "https://notion.so" },
   { name: "Slack", category: "Communication", icon: "/slack.webp", href: "https://slack.com" },
 ];
@@ -34,8 +40,8 @@ export default function ToolsPage() {
           </h1>
           <p className="text-neutral-400">
             Les outils et plateformes que j&apos;utilise au quotidien pour
-            concevoir, coder et déployer — avec une place grandissante pour les
-            agents IA.
+            concevoir, coder, tester et déployer — avec une place grandissante
+            pour les agents IA.
           </p>
         </div>
 
@@ -50,13 +56,23 @@ export default function ToolsPage() {
                 className="group flex w-full cursor-pointer items-center gap-4 rounded-2xl border border-white/10 bg-neutral-900/40 p-4 transition-all duration-300 hover:bg-neutral-900/70"
               >
                 <div className="relative h-12 w-12 shrink-0">
-                  <Image
-                    src={tool.icon}
-                    alt={tool.name}
-                    fill
-                    sizes="48px"
-                    className="rounded-lg object-cover transition-transform duration-300 group-hover:scale-110"
-                  />
+                  {tool.icon ? (
+                    <Image
+                      src={tool.icon}
+                      alt={tool.name}
+                      fill
+                      sizes="48px"
+                      className="rounded-lg object-contain transition-transform duration-300 group-hover:scale-110"
+                    />
+                  ) : (
+                    <span
+                      className={`flex h-full w-full items-center justify-center rounded-lg bg-gradient-to-br ${
+                        tool.accent ?? "from-neutral-700 to-neutral-800"
+                      } text-lg font-bold text-white transition-transform duration-300 group-hover:scale-110`}
+                    >
+                      {tool.name.charAt(0)}
+                    </span>
+                  )}
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-base font-medium text-neutral-100">
